@@ -1,0 +1,16 @@
+{
+  "name": "block-rights",
+  "version": "0.2.0",
+  "description": "Block Rights: Zero-Knowledge IP & Prior Art Proof System (Phase 2 prototype)",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "model": "node model/run_tests.js",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.0"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "passed": 13,
+  "total": 13,
+  "results": [
+    {
+      "id": "T1",
+      "title": "Anchor a new commitment",
+      "input": "Alice anchors commitment(fileA, salt1)",
+      "expected": "Record exists, timestamp > 0, Anchored event emitted",
+      "actual": "exists=true, timestamp=1765000012, block=1",
+      "pass": true
+    },
+    {
+      "id": "T2",
+      "title": "Duplicate anchor by same owner",
+      "input": "Alice anchors the same commitment twice",
+      "expected": "Second call reverts AlreadyAnchored (original timestamp kept)",
+      "actual": "revert AlreadyAnchored, timestamp unchanged",
+      "pass": true
+    },
+    {
+      "id": "T3",
+      "title": "Zero commitment rejected",
+      "input": "Alice anchors 0x00…00",
+      "expected": "Reverts EmptyCommitment",
+      "actual": "revert EmptyCommitment",
+      "pass": true
+    },
+    {
+      "id": "T4",
+      "title": "Valid opening proves possession",
+      "input": "Verify(Alice, fileHash, salt1) after anchoring",
+      "expected": "valid = true, timestamp = anchoring time",
+      "actual": "valid=true, timestamp=1765000012",
+      "pass": true
+    },
+    {
+      "id": "T5",
+      "title": "Wrong salt rejected",
+      "input": "Verify with salt2 instead of salt1",
+      "expected": "valid = false",
+      "actual": "valid=false",
+      "pass": true
+    },
+    {
+      "id": "T6",
+      "title": "Modified file rejected",
+      "input": "Verify with fileA2 (one character changed)",
+      "expected": "valid = false",
+      "actual": "valid=false",
+      "pass": true
+    },
+    {
+      "id": "T7",
+      "title": "Wrong claimed owner rejected",
+      "input": "Bob claims Alice's opening",
+      "expected": "valid = false",
+      "actual": "valid=false",
+      "pass": true
+    },
+    {
+      "id": "T8",
+      "title": "Front-running / copied commitment is useless",
+      "input": "Mallory copies Alice's commitment and anchors it first; Alice anchors afterwards",
+      "expected": "Alice's anchor still succeeds; Mallory cannot open it; Alice's opening is valid",
+      "actual": "mallory.valid=false, alice.valid=true",
+      "pass": true
+    },
+    {
+      "id": "T9",
+      "title": "Earliest valid anchor wins a dispute",
+      "input": "Alice anchors at t1, Bob (who obtained the file later) anchors at t2; both open",
+      "expected": "Both openings valid; Alice's timestamp is earlier → Alice has prior possession",
+      "actual": "Alice ts=1765000012, Bob ts=1765000024, earlier=Alice",
+      "pass": true
+    },
+    {
+      "id": "T10",
+      "title": "Confidentiality before reveal",
+      "input": "Inspect all on-chain state/events after anchoring",
+      "expected": "Neither the file hash nor the salt appears anywhere",
+      "actual": "fileHash/salt/content found in state: false",
+      "pass": true
+    },
+    {
+      "id": "T11",
+      "title": "Owner publicly reveals",
+      "input": "Alice calls reveal(fileHash, salt)",
+      "expected": "revealed = true, Revealed event emitted",
+      "actual": "revealed=true",
+      "pass": true
+    },
+    {
+      "id": "T12",
+      "title": "Second reveal rejected",
+      "input": "Alice reveals twice",
+      "expected": "Second call reverts AlreadyRevealed",
+      "actual": "revert AlreadyRevealed",
+      "pass": true
+    },
+    {
+      "id": "T13",
+      "title": "Reveal without a record rejected",
+      "input": "Bob reveals Alice's opening",
+      "expected": "Reverts RecordNotFound",
+      "actual": "revert RecordNotFound",
+      "pass": true
+    }
+  ],
+  "sample": [
+    {
+      "step": "anchor",
+      "fileHash": "0x049d657eebcec68e5f0e25d31a3ad61e9f77b5e962aaa5123bfd4b6d56d1f539",
+      "salt": "0x0cc20e3c252194d41fb8711d2de03ead8235277e9ba0bf46cc1153658139da86",
+      "owner": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "commitment": "0xc302572db26c84291d33502b900ed4de1b11aefbcfc74600c96e43cd310a3708",
+      "block": 1,
+      "timestamp": 1765000012
+    },
+    {
+      "step": "dispute",
+      "aliceTs": 1765000012,
+      "bobTs": 1765000024,
+      "winner": "Alice"
+    }
+  ]
+}

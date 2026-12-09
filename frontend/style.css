@@ -1,0 +1,13 @@
+:root{--bg:#f6f7fb;--fg:#1c2230;--mut:#5b6475;--card:#fff;--line:#d9deea;--acc:#3b5bdb;--good:#1f8a4c;--bad:#c92a2a}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--fg:#e8ebf3;--mut:#9aa3b5;--card:#1b202b;--line:#2e3545;--acc:#7c93ff;--good:#4cc27f;--bad:#ff7b7b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px}h1{margin:0 0 12px;font-size:26px}h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut)}
+.bar,.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}input,select,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+input{flex:1;min-width:200px;width:100%;margin:6px 0}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button.primary{background:var(--acc);color:#fff;border-color:var(--acc);margin:8px 0}
+.tabs{display:flex;gap:6px;margin:12px 0;border-bottom:1px solid var(--line)}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none}.tabs .on{border-bottom-color:var(--acc);font-weight:600}
+.drop{display:block;border:2px dashed var(--line);border-radius:10px;padding:16px;margin:8px 0;word-break:break-all;cursor:pointer}.drop input{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;word-break:break-all}.card.good{border-color:var(--good)}.card.good h3{color:var(--good)}.card.bad{border-color:var(--bad)}.card.bad h3{color:var(--bad)}
+dl{display:grid;grid-template-columns:100px 1fr;gap:4px 8px}dt{color:var(--mut)}dd{margin:0}code{font-size:12.5px}
+.msg{padding:10px 12px;border-radius:8px;margin:12px 0}.msg.ok{background:rgba(31,138,76,.12)}.msg.err{background:rgba(201,42,42,.12)}
+.badge{margin-left:8px;font-size:11px;padding:2px 6px;border-radius:6px;background:var(--acc);color:#fff}.who{color:var(--mut)}.lbl{display:block;color:var(--mut);font-size:13px}
+footer{margin-top:28px;color:var(--mut);font-size:12px}
